@@ -1,0 +1,6 @@
+{
+  "name": "Maison Crème — Artisan Cake Boutique",
+  "description": "Independent luxury cake atelier storefront featuring 22 handcrafted signature flavours, interactive weight pricing, custom cake requests, gallery lightbox, and WhatsApp order handoff.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
