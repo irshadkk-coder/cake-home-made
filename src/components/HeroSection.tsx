@@ -97,6 +97,7 @@ interface HeroSectionProps {
 export function HeroSection({ onSelectHeroCake, onExploreCollection }: HeroSectionProps) {
   const prefersReduced = useReducedMotion();
   const [selectedFlavourId, setSelectedFlavourId] = useState<string>(HERO_FLAVOURS[0].id);
+  const [timerResetKey, setTimerResetKey] = useState(0);
   const [direction, setDirection] = useState(1);
   const prevIdxRef = useRef(0);
 
@@ -116,9 +117,24 @@ export function HeroSection({ onSelectHeroCake, onExploreCollection }: HeroSecti
     return () => window.clearTimeout(timer);
   }, []);
 
+  // Automatically rotate hero cake every 5 seconds; restarts on manual selection
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const currentIdx = HERO_FLAVOURS.findIndex((f) => f.id === selectedFlavourId);
+      const nextIdx = (currentIdx + 1) % HERO_FLAVOURS.length;
+      setDirection(1);
+      prevIdxRef.current = nextIdx;
+      setSelectedFlavourId(HERO_FLAVOURS[nextIdx].id);
+    }, 5000);
+
+    return () => window.clearTimeout(timer);
+  }, [selectedFlavourId, timerResetKey]);
+
   const handleSelectFlavour = (id: string) => {
     const nextIdx = HERO_FLAVOURS.findIndex((f) => f.id === id);
-    if (nextIdx === -1 || id === selectedFlavourId) return;
+    if (nextIdx === -1) return;
+    setTimerResetKey((k) => k + 1);
+    if (id === selectedFlavourId) return;
     setDirection(nextIdx > prevIdxRef.current ? 1 : -1);
     prevIdxRef.current = nextIdx;
     setSelectedFlavourId(id);
