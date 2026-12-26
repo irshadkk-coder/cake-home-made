@@ -8,6 +8,7 @@ import { MotionConfig } from 'motion/react';
 import { CakeDetailsModal } from './components/CakeDetailsModal';
 import { CustomCakeView } from './components/CustomCakeView';
 import { DeliveryDetailsView } from './components/DeliveryDetailsView';
+import { FloatingMiniCakes } from './components/FloatingMiniCakes';
 import { Footer } from './components/Footer';
 import { GalleryView } from './components/GalleryView';
 import { Header } from './components/Header';
@@ -133,7 +134,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-cream text-chocolate">
+      <div className="relative z-0 min-h-screen flex flex-col bg-cream text-chocolate">
+      <FloatingMiniCakes />
       <Header
         currentView={currentView}
         onNavigate={navigate}
@@ -141,7 +143,7 @@ export default function App() {
         onEditOrder={currentView === 'review' ? handleEditOrder : undefined}
       />
 
-      <div className="flex-1 flex flex-col">
+      <div className="relative z-[1] flex-1 flex flex-col">
         {currentView === 'home' && (
           <HomepageView
             onSelectCake={handleSelectCake}
@@ -191,10 +193,12 @@ export default function App() {
         )}
       </div>
 
-      <Footer
-        variant={currentView === 'home' ? 'full' : 'compact'}
-        onNavigate={navigate}
-      />
+      <div className="relative z-[1]">
+        <Footer
+          variant={currentView === 'home' ? 'full' : 'compact'}
+          onNavigate={navigate}
+        />
+      </div>
 
       {/* Interactive Mobile Navigation Drawer */}
       <MobileNavDrawer

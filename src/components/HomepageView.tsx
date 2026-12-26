@@ -67,7 +67,7 @@ export function HomepageView({
       <FlavourMarquee />
 
       {/* 02. Brand Introduction Section */}
-      <section className="relative bg-cream py-16 md:py-24 lg:py-28">
+      <section className="relative py-16 md:py-24 lg:py-28">
         <div className="max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <div className="lg:col-span-6">
             <PhotoUnveil className="rounded-[2px] bg-blush group">

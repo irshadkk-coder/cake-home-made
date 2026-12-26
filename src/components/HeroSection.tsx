@@ -168,7 +168,7 @@ export function HeroSection({ onSelectHeroCake, onExploreCollection }: HeroSecti
   return (
     <section
       id="home"
-      className="bg-cream border-b border-gold/35 overflow-x-clip lg:min-h-[calc(100svh-80px)] lg:max-h-[840px] flex items-center"
+      className="border-b border-gold/35 overflow-x-clip lg:min-h-[calc(100svh-80px)] lg:max-h-[840px] flex items-center"
     >
       <div className="w-full max-w-7xl mx-auto px-5 sm:px-6 md:px-16 py-6 sm:py-8 lg:py-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">

@@ -315,12 +315,55 @@
   .stagger-3,
   .stagger-4,
   .stagger-5,
-  .marquee-track {
+  .marquee-track,
+  .floating-cake {
     animation: none !important;
+  }
+  .floating-cakes-layer {
+    display: none !important;
   }
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Subtle floating mini-cakes background layer */
+.floating-cakes-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+@keyframes cakeFloatUp {
+  0% {
+    transform: translate3d(0, 108vh, 0) rotate(0deg) scale(0.92);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--cake-opacity, 0.58);
+  }
+  50% {
+    transform: translate3d(var(--cake-drift, 18px), 48vh, 0) rotate(var(--cake-rotate, 10deg)) scale(1);
+    opacity: var(--cake-opacity, 0.58);
+  }
+  84% {
+    opacity: calc(var(--cake-opacity, 0.58) * 0.55);
+  }
+  100% {
+    transform: translate3d(calc(var(--cake-drift, 18px) * -0.5), -14vh, 0) rotate(calc(var(--cake-rotate, 10deg) * -0.6)) scale(1.03);
+    opacity: 0;
+  }
+}
+
+.floating-cake {
+  position: absolute;
+  top: 0;
+  animation-name: cakeFloatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
 }
